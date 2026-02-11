@@ -46,14 +46,14 @@
     <div class="section">
       <div class="sectionHead">
         <h2 class="pageTitle">Forum</h2>
-        <p class="muted pageSub">Post topics, share clips, and drop suggestions. (This version stores posts in your browser. For a real multi-user forum, you’ll want a backend.)</p>
+        <p class="muted pageSub">Post topics, share clips, and drop suggestions. (Demo version stores posts in your browser. Multi-user can be added later.)</p>
       </div>
 
       <div class="communityGrid">
         <div class="card post">
           <div class="cardTop">
             <div class="label">Create a Topic</div>
-            <div class="muted small">Local demo</div>
+            <div class="muted small">local demo</div>
           </div>
 
           <form id="postForm">
@@ -68,7 +68,7 @@
           </form>
 
           <div class="smallNote">
-            Want a real forum? Easiest options: <b>Discourse</b> (self-host) or <b>Flarum</b>. I can set it up for your server.
+            Want a real forum? Easiest options: <b>Discourse</b> or <b>Flarum</b>. I can help you set it up on your server.
           </div>
         </div>
 
@@ -78,7 +78,7 @@
             <div class="muted small" id="count">0 posts</div>
           </div>
           <div id="posts"></div>
-          <div class="smallNote">Tip: When you refresh, the posts stay on THIS device/browser only.</div>
+          <div class="smallNote">Tip: Posts persist on THIS device/browser only.</div>
         </div>
       </div>
     </div>
@@ -95,16 +95,11 @@
     const countEl = document.getElementById("count");
 
     function load() {
-      try {
-        return JSON.parse(localStorage.getItem(KEY) || "[]");
-      } catch (e) {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(KEY) || "[]"); }
+      catch (e) { return []; }
     }
 
-    function save(posts) {
-      localStorage.setItem(KEY, JSON.stringify(posts));
-    }
+    function save(posts) { localStorage.setItem(KEY, JSON.stringify(posts)); }
 
     function escapeHtml(s) {
       return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));

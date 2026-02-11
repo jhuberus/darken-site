@@ -73,7 +73,7 @@
           <img class="badge" alt="YouTube channel badge"
                src="https://img.shields.io/badge/YouTube-@kingdarken2605-ff2b2b?style=for-the-badge&logo=youtube&logoColor=white" />
           <img class="badge" alt="Subscribe badge"
-               src="https://img.shields.io/badge/Join-Forum-1f6fff?style=for-the-badge&logo=discourse&logoColor=white" />
+               src="https://img.shields.io/badge/Join-Chat-1f6fff?style=for-the-badge&logo=googlechrome&logoColor=white" />
         </div>
       </div>
 
@@ -90,12 +90,13 @@
             <a class="chip" href="https://www.youtube.com/@kingdarken2605/videos" target="_blank" rel="noopener">Videos</a>
           </div>
           <div class="note muted">
-            Forum & chat are non-YouTube. For a real multi-user forum/chat, you’ll want a backend (I can help with that too).
+            Live stream chat is shown on the Live section. Separate community chat is on the Chat page (non-YouTube).
           </div>
         </div>
       </aside>
     </section>
 
+    <!-- LIVE + YOUTUBE CHAT -->
     <section class="section" id="live">
       <div class="sectionHead">
         <h2><span class="liveDot"></span> Latest Live Stream</h2>
@@ -120,17 +121,25 @@
 
         <div class="card chatCard">
           <div class="cardTop">
-            <div class="label">Community Chat</div>
-            <div class="muted small">Non-YouTube</div>
+            <div class="label">Live Stream Chat</div>
+            <div class="muted small">YouTube</div>
           </div>
-          <div class="ratio ratioChat" style="display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;">
-            <div>
-              <div style="font-weight:900;margin-bottom:8px;">Use the dedicated chat page →</div>
-              <a class="btn primary" href="chat.html">Open Chat</a>
-              <div class="smallNote" style="margin-top:10px;">(This avoids YouTube chat entirely.)</div>
-            </div>
+          <div class="ratio ratioChat">
+            <!-- IMPORTANT: Replace YOUR_DOMAIN.com with your real domain or server IP after upload -->
+            <iframe
+              src="https://www.youtube.com/live_chat?embed_domain=YOUR_DOMAIN.com"
+              title="YouTube live chat"
+              referrerpolicy="origin"
+              allowfullscreen></iframe>
+          </div>
+          <div class="muted small footerNote">
+            Replace <code>YOUR_DOMAIN.com</code> with your real domain/IP for chat to appear.
           </div>
         </div>
+      </div>
+
+      <div style="margin-top:12px" class="muted small">
+        Want a non-YouTube chat too? Use the dedicated <a href="chat.html" style="color:var(--cyan);font-weight:900;text-decoration:none;">Community Chat</a> page.
       </div>
     </section>
 
@@ -171,8 +180,8 @@
           <div class="shortBody">
             <ul class="bullets muted">
               <li><a href="forum.html" style="color:var(--cyan);font-weight:900;text-decoration:none;">Forum</a> for topics & updates</li>
-              <li><a href="chat.html" style="color:var(--cyan);font-weight:900;text-decoration:none;">Chat</a> for live hangouts</li>
-              <li>Keep it friendly — mods can be added later</li>
+              <li><a href="chat.html" style="color:var(--cyan);font-weight:900;text-decoration:none;">Chat</a> for hangouts</li>
+              <li>Mods/accounts can be added later</li>
             </ul>
           </div>
         </div>
