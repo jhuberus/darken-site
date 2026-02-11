@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Darken Forum</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg">
+    <div class="grid"></div>
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="glow g3"></div>
+    <canvas id="stars"></canvas>
+  </div>
+
+
+  <header class="topbar">
+    <a class="brand" href="index.html#top" aria-label="Home">
+      <img src="logo.png" alt="Darken logo" />
+      <div class="brandText">
+        <div class="title">DARKEN</div>
+        <div class="subtitle">YouTube Gaming Creator</div>
+      </div>
+    </a>
+
+    <nav class="nav">
+      <a href="index.html#live" class="">Live</a>
+      <a href="index.html#videos" class="">Videos</a>
+      <a href="index.html#shorts" class="">Shorts</a>
+      <a href="index.html#games" class="">Games</a>
+      <a href="forum.html" class="active">Forum</a>
+      <a href="chat.html" class="">Chat</a>
+      <a href="index.html#contact" class="">Contact</a>
+    </nav>
+
+    <div class="actions">
+      <a class="btn ghost" href="https://www.youtube.com/@kingdarken2605" target="_blank" rel="noopener">Channel</a>
+      <a class="btn primary" href="https://www.youtube.com/@kingdarken2605?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+    </div>
+  </header>
+
+
+  <main class="wrap">
+    <div class="section">
+      <div class="sectionHead">
+        <h2 class="pageTitle">Forum</h2>
+        <p class="muted pageSub">Post topics, share clips, and drop suggestions. (This version stores posts in your browser. For a real multi-user forum, you’ll want a backend.)</p>
+      </div>
+
+      <div class="communityGrid">
+        <div class="card post">
+          <div class="cardTop">
+            <div class="label">Create a Topic</div>
+            <div class="muted small">Local demo</div>
+          </div>
+
+          <form id="postForm">
+            <label class="muted small">Title</label>
+            <input class="input" id="title" maxlength="80" placeholder="e.g., WoW Mythic+ tips / ARK server goals / FiveM RP ideas" required />
+            <div style="height:10px"></div>
+            <label class="muted small">Body</label>
+            <textarea class="textarea" id="body" maxlength="1200" placeholder="Write your post..." required></textarea>
+            <div style="height:10px"></div>
+            <button class="btn primary" type="submit">Post</button>
+            <button class="btn ghost" type="button" id="clearAll">Clear All</button>
+          </form>
+
+          <div class="smallNote">
+            Want a real forum? Easiest options: <b>Discourse</b> (self-host) or <b>Flarum</b>. I can set it up for your server.
+          </div>
+        </div>
+
+        <div class="card post">
+          <div class="cardTop">
+            <div class="label">Topics</div>
+            <div class="muted small" id="count">0 posts</div>
+          </div>
+          <div id="posts"></div>
+          <div class="smallNote">Tip: When you refresh, the posts stay on THIS device/browser only.</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div>© <span id="year"></span> Darken • Forum</div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    const KEY = "darken_forum_posts_v1";
+    const postsEl = document.getElementById("posts");
+    const countEl = document.getElementById("count");
+
+    function load() {
+      try {
+        return JSON.parse(localStorage.getItem(KEY) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function save(posts) {
+      localStorage.setItem(KEY, JSON.stringify(posts));
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+    }
+
+    function render() {
+      const posts = load();
+      countEl.textContent = posts.length + (posts.length === 1 ? " post" : " posts");
+      postsEl.innerHTML = "";
+      if (!posts.length) {
+        postsEl.innerHTML = '<div class="muted small" style="padding:10px;">No posts yet. Be the first!</div>';
+        return;
+      }
+
+      posts.slice().reverse().forEach((p, idxRev) => {
+        const idx = posts.length - 1 - idxRev;
+        const wrap = document.createElement("div");
+        wrap.className = "hr";
+        const card = document.createElement("div");
+        card.style.padding = "10px 2px";
+        card.innerHTML = `
+          <div class="postHead">
+            <div class="postTitle">${escapeHtml(p.title)}</div>
+            <div class="postMeta">${new Date(p.createdAt).toLocaleString()}</div>
+          </div>
+          <div class="postBody">${escapeHtml(p.body)}</div>
+          <div style="margin-top:10px;">
+            <button class="btn ghost" data-del="${idx}">Delete</button>
+          </div>
+        `;
+        postsEl.appendChild(card);
+        postsEl.appendChild(wrap);
+      });
+
+      postsEl.querySelectorAll("[data-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = parseInt(btn.getAttribute("data-del"), 10);
+          const posts = load();
+          posts.splice(i, 1);
+          save(posts);
+          render();
+        });
+      });
+    }
+
+    document.getElementById("postForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("title").value.trim();
+      const body = document.getElementById("body").value.trim();
+      if (!title || !body) return;
+
+      const posts = load();
+      posts.push({ title, body, createdAt: Date.now() });
+      save(posts);
+      document.getElementById("title").value = "";
+      document.getElementById("body").value = "";
+      render();
+    });
+
+    document.getElementById("clearAll").addEventListener("click", () => {
+      if (confirm("Clear all forum posts on this device?")) {
+        localStorage.removeItem(KEY);
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

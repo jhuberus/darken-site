@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Darken Chat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg">
+    <div class="grid"></div>
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="glow g3"></div>
+    <canvas id="stars"></canvas>
+  </div>
+
+
+  <header class="topbar">
+    <a class="brand" href="index.html#top" aria-label="Home">
+      <img src="logo.png" alt="Darken logo" />
+      <div class="brandText">
+        <div class="title">DARKEN</div>
+        <div class="subtitle">YouTube Gaming Creator</div>
+      </div>
+    </a>
+
+    <nav class="nav">
+      <a href="index.html#live" class="">Live</a>
+      <a href="index.html#videos" class="">Videos</a>
+      <a href="index.html#shorts" class="">Shorts</a>
+      <a href="index.html#games" class="">Games</a>
+      <a href="forum.html" class="">Forum</a>
+      <a href="chat.html" class="active">Chat</a>
+      <a href="index.html#contact" class="">Contact</a>
+    </nav>
+
+    <div class="actions">
+      <a class="btn ghost" href="https://www.youtube.com/@kingdarken2605" target="_blank" rel="noopener">Channel</a>
+      <a class="btn primary" href="https://www.youtube.com/@kingdarken2605?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+    </div>
+  </header>
+
+
+  <main class="wrap">
+    <div class="section">
+      <div class="sectionHead">
+        <h2 class="pageTitle">Community Chat (Non‑YouTube)</h2>
+        <p class="muted pageSub">
+          This is an embedded web chat. You can swap it to any provider you like (Chatango / Tawk.to / Crisp / etc.).
+        </p>
+      </div>
+
+      <div class="card videoCard" style="padding:12px;">
+        <div class="cardTop">
+          <div class="label">Embedded Chat</div>
+          <div class="muted small">Chatango placeholder</div>
+        </div>
+
+        <div class="ratio ratioChat">
+          <!--
+            CHAT SETUP (easy):
+            1) Go to chatango.com and create a "group chat"
+            2) Replace GROUPNAME below with your group name
+            Example:
+            https://darken.chatango.com  -> group name "darken"
+          -->
+          <iframe
+            src="https://GROUPNAME.chatango.com"
+            title="Darken community chat"
+            style="width:100%;height:100%;border:0;"></iframe>
+        </div>
+
+        <div class="smallNote">
+          Replace <code>GROUPNAME</code> in <code>chat.html</code> with your chat name.
+          If you want a full custom chat with accounts + moderation (no third-party), you’ll need a small backend (Node/Socket.IO). I can generate that too.
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div>© <span id="year"></span> Darken • Chat</div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

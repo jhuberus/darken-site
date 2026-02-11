@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Darken | Live • Videos • Community</title>
+  <meta name="description" content="Darken — YouTube gaming creator. WoW, ARK: Survival Ascended, and FiveM." />
+  <link rel="preconnect" href="https://www.youtube-nocookie.com" />
+  <link rel="preconnect" href="https://www.youtube.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg">
+    <div class="grid"></div>
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="glow g3"></div>
+    <canvas id="stars"></canvas>
+  </div>
+
+
+  <header class="topbar">
+    <a class="brand" href="index.html#top" aria-label="Home">
+      <img src="logo.png" alt="Darken logo" />
+      <div class="brandText">
+        <div class="title">DARKEN</div>
+        <div class="subtitle">YouTube Gaming Creator</div>
+      </div>
+    </a>
+
+    <nav class="nav">
+      <a href="index.html#live" class="">Live</a>
+      <a href="index.html#videos" class="">Videos</a>
+      <a href="index.html#shorts" class="">Shorts</a>
+      <a href="index.html#games" class="">Games</a>
+      <a href="forum.html" class="">Forum</a>
+      <a href="chat.html" class="">Chat</a>
+      <a href="index.html#contact" class="">Contact</a>
+    </nav>
+
+    <div class="actions">
+      <a class="btn ghost" href="https://www.youtube.com/@kingdarken2605" target="_blank" rel="noopener">Channel</a>
+      <a class="btn primary" href="https://www.youtube.com/@kingdarken2605?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+    </div>
+  </header>
+
+
+  <main class="wrap" id="top">
+    <section class="hero">
+      <div class="card heroLeft">
+        <div class="pill"><span class="dot"></span> WoW • ARK: Survival Ascended • FiveM</div>
+        <h1>Clips. Chaos.<br/>W’s.</h1>
+        <p class="muted">
+          Welcome to <b>Darken</b>. I post highlights, clean edits, and full sessions across my main games.
+          Join the community on the <a href="forum.html" style="color:var(--cyan);font-weight:900;text-decoration:none;">Forum</a>
+          or hang out in the <a href="chat.html" style="color:var(--cyan);font-weight:900;text-decoration:none;">Chat</a>.
+        </p>
+
+        <div class="heroBtns">
+          <a class="btn primary" href="#live">Watch Live</a>
+          <a class="btn ghost" href="#videos">Latest Uploads</a>
+          <a class="btn ghost" href="forum.html">Forum</a>
+          <a class="btn ghost" href="chat.html">Chat</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="statNum">YouTube</div><div class="statLabel">Main platform</div></div>
+          <div class="stat"><div class="statNum">Shorts + Longform</div><div class="statLabel">Fast hits + full runs</div></div>
+          <div class="stat"><div class="statNum">Community</div><div class="statLabel">Forum + chat hub</div></div>
+        </div>
+
+        <div class="badges">
+          <img class="badge" alt="YouTube channel badge"
+               src="https://img.shields.io/badge/YouTube-@kingdarken2605-ff2b2b?style=for-the-badge&logo=youtube&logoColor=white" />
+          <img class="badge" alt="Subscribe badge"
+               src="https://img.shields.io/badge/Join-Forum-1f6fff?style=for-the-badge&logo=discourse&logoColor=white" />
+        </div>
+      </div>
+
+      <aside class="card heroRight">
+        <div class="logoStage">
+          <img src="logo.png" alt="Darken logo large" />
+        </div>
+        <div class="panel">
+          <div class="panelTitle">Community</div>
+          <div class="quickLinks">
+            <a class="chip" href="forum.html">Forum</a>
+            <a class="chip" href="chat.html">Chat</a>
+            <a class="chip" href="https://www.youtube.com/@kingdarken2605/shorts" target="_blank" rel="noopener">Shorts</a>
+            <a class="chip" href="https://www.youtube.com/@kingdarken2605/videos" target="_blank" rel="noopener">Videos</a>
+          </div>
+          <div class="note muted">
+            Forum & chat are non-YouTube. For a real multi-user forum/chat, you’ll want a backend (I can help with that too).
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="live">
+      <div class="sectionHead">
+        <h2><span class="liveDot"></span> Latest Live Stream</h2>
+        <p class="muted">Shows your current stream if live, otherwise your most recent live VOD.</p>
+      </div>
+
+      <div class="liveGrid">
+        <div class="card videoCard">
+          <div class="cardTop">
+            <div class="label liveLabel">LIVE</div>
+            <div class="muted small">Auto player</div>
+          </div>
+          <div class="ratio">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCC2uUHLXI_wz2GAmbt8y2Pw"
+              title="Darken live stream"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+          </div>
+          <div class="muted small footerNote">If you’ve never streamed yet, this may show unavailable until your first live/VOD exists.</div>
+        </div>
+
+        <div class="card chatCard">
+          <div class="cardTop">
+            <div class="label">Community Chat</div>
+            <div class="muted small">Non-YouTube</div>
+          </div>
+          <div class="ratio ratioChat" style="display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;">
+            <div>
+              <div style="font-weight:900;margin-bottom:8px;">Use the dedicated chat page →</div>
+              <a class="btn primary" href="chat.html">Open Chat</a>
+              <div class="smallNote" style="margin-top:10px;">(This avoids YouTube chat entirely.)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="videos">
+      <div class="sectionHead">
+        <h2>Latest Uploads</h2>
+        <p class="muted">Auto playlist from your channel uploads.</p>
+      </div>
+
+      <div class="card videoCard">
+        <div class="cardTop">
+          <div class="label">Uploads</div>
+          <div class="muted small">Playlist</div>
+        </div>
+        <div class="ratio">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/videoseries?list=UUC2uUHLXI_wz2GAmbt8y2Pw"
+            title="Latest uploads playlist"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="shorts">
+      <div class="sectionHead">
+        <h2>Shorts</h2>
+        <p class="muted">Quick hits — highlights, wins, and chaos.</p>
+      </div>
+
+      <div class="shortsGrid">
+        <a class="card shortTile" href="https://www.youtube.com/@kingdarken2605/shorts" target="_blank" rel="noopener">
+          <div class="shortTop"><div class="label">Shorts Feed</div><div class="muted small">Opens YouTube</div></div>
+          <div class="shortBody"><div class="big">▶</div><div class="muted">Tap to binge the latest shorts.</div></div>
+        </a>
+        <div class="card shortTile">
+          <div class="shortTop"><div class="label">Community</div><div class="muted small">Off-YouTube</div></div>
+          <div class="shortBody">
+            <ul class="bullets muted">
+              <li><a href="forum.html" style="color:var(--cyan);font-weight:900;text-decoration:none;">Forum</a> for topics & updates</li>
+              <li><a href="chat.html" style="color:var(--cyan);font-weight:900;text-decoration:none;">Chat</a> for live hangouts</li>
+              <li>Keep it friendly — mods can be added later</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="games">
+      <div class="sectionHead">
+        <h2>Main Games</h2>
+        <p class="muted">Content rotation and what to expect.</p>
+      </div>
+
+      <div class="gameGrid">
+        <div class="card gameCard">
+          <div class="gameTitle">World of Warcraft</div>
+          <div class="muted">Mythic+ • Raids • PvP highlights</div>
+          <ul class="bullets muted">
+            <li>Clutch moments & clean plays</li>
+            <li>Progression updates</li>
+            <li>Build/gear talk when meta shifts</li>
+          </ul>
+        </div>
+
+        <div class="card gameCard">
+          <div class="gameTitle">ARK: Survival Ascended</div>
+          <div class="muted">Survival chaos • Builds • Big tames</div>
+          <ul class="bullets muted">
+            <li>Base upgrades & raids</li>
+            <li>Boss runs & tribe moments</li>
+            <li>Fails (because ARK)</li>
+          </ul>
+        </div>
+
+        <div class="card gameCard">
+          <div class="gameTitle">FiveM</div>
+          <div class="muted">Roleplay • Stories • Wild situations</div>
+          <ul class="bullets muted">
+            <li>High-energy edits</li>
+            <li>Funny interactions</li>
+            <li>Chases & chaos</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="sectionHead">
+        <h2>Business / Collabs</h2>
+        <p class="muted">Replace the email below with your real business email.</p>
+      </div>
+
+      <div class="contactGrid">
+        <div class="card contactCard">
+          <div class="label">Email</div>
+          <div class="bigText">youremail@example.com</div>
+          <div class="muted small">Sponsors • collabs • invites</div>
+          <div class="btnRow">
+            <a class="btn primary" href="mailto:youremail@example.com?subject=Collab%20with%20Darken">Email Me</a>
+            <a class="btn ghost" href="https://www.youtube.com/@kingdarken2605" target="_blank" rel="noopener">YouTube</a>
+          </div>
+        </div>
+
+        <div class="card contactCard">
+          <div class="label">Community</div>
+          <div class="muted">Want a specific WoW spec/build, ARK goal, or FiveM scenario?</div>
+          <div class="muted small">Post it on the forum — I pull ideas from viewers often.</div>
+          <div class="btnRow">
+            <a class="btn ghost" href="forum.html">Open Forum</a>
+            <a class="btn ghost" href="chat.html">Open Chat</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>© <span id="year"></span> Darken • Built for YouTube • Community powered.</div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
